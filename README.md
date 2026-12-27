@@ -2,9 +2,6 @@
 
 A small, browser-based drum machine. Build a loop on the 16-step grid and play it with synthesized drum sounds.
 
-The page also includes a safe synthetic card test validator. It accepts only a small allowlist of public
-payment test numbers and never processes or checks real cards.
-
 ## Features
 
 - Four synthesized sounds: kick, snare, closed hi-hat, and clap

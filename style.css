@@ -84,27 +84,6 @@ h1 span { color: var(--lime); }
 .step-count > span { color: var(--lime); font-family: "DM Mono", monospace; font-size: 20px; }
 .step-count small { color: var(--muted); font-size: 8px; line-height: 1.5; }
 
-.test-card-validator {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 24px;
-  margin-bottom: 20px;
-  padding: 22px 24px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #1b1c18;
-}
-.test-card-validator h2 { margin: 0 0 8px; font-size: 22px; }
-.test-card-validator > div > p:last-child { margin: 0; color: var(--muted); font-size: 12px; }
-.validator-form label { display: block; margin-bottom: 8px; color: var(--soft); font-size: 11px; }
-.validator-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-.validator-row input { min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--paper); }
-.validator-row button { height: 42px; padding: 0 14px; border: 1px solid var(--lime); border-radius: 6px; background: var(--lime); color: #17190f; font-family: "DM Mono", monospace; font-size: 9px; cursor: pointer; }
-#validator-result { min-height: 18px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
-#validator-result.is-valid { color: var(--lime); }
-#validator-result.is-error { color: var(--orange); }
-
 .studio {
   padding: 0 24px;
   overflow: hidden;
@@ -192,7 +171,6 @@ footer { min-height: 54px; display: flex; align-items: center; justify-content: 
   .machine { width: min(100% - 32px, 560px); }
   .topbar { height: 68px; }
   .intro { padding: 40px 0 26px; }
-  .test-card-validator { grid-template-columns: 1fr; }
   .studio { padding: 0 16px; }
   .grid-header, .instrument-row { grid-template-columns: 112px minmax(0, 1fr); column-gap: 9px; }
   .step-numbers, .steps { gap: 4px; }
