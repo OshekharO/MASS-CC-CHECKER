@@ -1,79 +1,306 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="title" content="CC Checker - Free credit card checker namso-gen.eu.org" />
-  <meta name="description" content="cc checker for free credit card numbers." />
-  <meta name="keywords" content="cc,checker,mass cc checker,bin,generated cc,credit card,live,dead" />
-  <meta name="robots" content="index, follow" />
-  <meta name="language" content="English" />
-  <meta name="author" content="Saksham" />
-  <meta property="og:url" content="https://namso-gen.eu.org" />
-  <meta property="og:image" content="https://rawcdn.githack.com/OshekharO/Entertainment-Index/17d005915d5e20780a46aef227f08367ca8efb3a/img/apple-touch-icon.png" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:type" content="website" />
-  <meta name="copyright" content="Copyright © 2023 OshekharO" />
-  <meta property="og:image" content="https://rawcdn.githack.com/OshekharO/Entertainment-Index/17d005915d5e20780a46aef227f08367ca8efb3a/img/android-chrome-512x512.png" />
-  <link rel="shortcut icon" href="https://rawcdn.githack.com/OshekharO/Entertainment-Index/17d005915d5e20780a46aef227f08367ca8efb3a/img/favicon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" sizes="180x180" href="https://rawcdn.githack.com/OshekharO/Entertainment-Index/17d005915d5e20780a46aef227f08367ca8efb3a/img/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="https://rawcdn.githack.com/OshekharO/Entertainment-Index/17d005915d5e20780a46aef227f08367ca8efb3a/img/favicon-32x32.png" sizes="32x32" />
-  <link rel="icon" type="image/png" href="https://github.com/OshekharO/Entertainment-Index/blob/master/img/favicon-16x16.png" sizes="16x16" />
-  <title>CHECKER CC</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous" />
-  <link href="style.css" rel="stylesheet" />
- </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="A tiny browser-based drum machine. Make a beat, press play, and make it yours.">
+  <title>Little Rhythm — Drum Machine</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <main class="machine">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Little Rhythm home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>little rhythm<span class="wordmark-period">.</span></a>
+      <span class="top-note"><span class="live-dot"></span> YOUR PERSONAL BEAT LAB</span>
+    </header>
 
- <body>
-  <div class="fs-3 fw-bold mb-5 text-uppercase mx-auto text-center text-light">Credit Card Checker</div>
-  <form method="post" action="api.php" role="form" id="form">
-   <div class="box-body">
-    <div class="box-content">
-     <label for="cc" class="form-label fs-6 font-monospace badge bg-danger text-light">Card Numbers</label>
-     <div>
-      <textarea class="form-control" rows="10" id="cc" name="cc" title="53012724539xxxxx|05|2022|653" placeholder="53012724539xxxxx|05|2022|653" required></textarea>
-     </div>
-     <div class="button text-center mb-3 mt-3">
-      <button type="submit" name="valid" class="btn btn-outline-success text-light">START</button>
-      <button type="button" id="stop" class="btn btn-outline-danger text-light" disabled>STOP</button>
-     </div>
-    </div>
-   </div>
-
-   <!-- Info success -->
-   <div class="box-title">
-    <h3 class="panel-title alert alert-primary font-monospace">Live - <span class="badge bg-success live">0</span></h3>
-   </div>
-   <div class="box-body">
-    <div class="box-content alert alert-success">
-     <div class="panel-body success"></div>
-    </div>
-   </div>
-
-   <!-- Info error -->
-   <div class="box-title">
-    <h3 class="panel-title alert alert-primary font-monospace">Die - <span class="badge bg-danger die">0</span></h3>
-   </div>
-   <div class="box-body">
-    <div class="box-content alert alert-danger">
-     <div class="panel-body danger"></div>
-    </div>
-   </div>
-   
-    <!-- Info unknown -->
-      <div class="box-title">
-      <h3 class="panel-title alert alert-primary font-monospace">Unknown - <span class="badge bg-warning unknown">0</span></h3>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A POCKET-SIZED GROOVEBOX</p>
+        <h1 id="page-title">Make a little <span>noise.</span></h1>
+        <p class="intro-copy">Tap the grid. Find your rhythm. It’s all yours.</p>
       </div>
-      <div class="box-body">
-        <div class="box-content alert alert-warning">
-          <div class="panel-body warning"></div>
+      <div class="step-count" aria-label="16 step sequencer"><span>16</span><small>STEP<br>SEQUENCER</small></div>
+    </section>
+
+    <section class="studio" aria-label="Drum machine">
+      <div class="studio-head">
+        <div class="kit-name"><span class="kit-icon" aria-hidden="true">◉</span><div><span class="micro-label">NOW PLAYING</span><strong>THE BEDROOM KIT</strong></div></div>
+        <div class="transport">
+          <button class="transport-button play-button" id="play" type="button" aria-label="Play"><span class="play-icon" aria-hidden="true"></span><span id="play-label">PLAY</span></button>
+          <button class="transport-button stop-button" id="stop" type="button" aria-label="Stop" disabled><span class="stop-icon" aria-hidden="true"></span>STOP</button>
         </div>
       </div>
-  </form>
 
-  <script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+      <div class="sequencer">
+        <div class="grid-header">
+          <span class="instrument-heading">INSTRUMENT</span>
+          <div class="step-numbers" aria-hidden="true">
+            <span>1</span><span></span><span></span><span></span>
+            <span>5</span><span></span><span></span><span></span>
+            <span>9</span><span></span><span></span><span></span>
+            <span>13</span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="instrument-row" data-instrument="kick">
+          <div class="instrument-label"><span class="sound-icon kick-icon" aria-hidden="true">●</span><span><strong>KICK</strong><small>LOW END</small></span></div>
+          <div class="steps" role="group" aria-label="Kick drum steps"></div>
+        </div>
+        <div class="instrument-row" data-instrument="snare">
+          <div class="instrument-label"><span class="sound-icon snare-icon" aria-hidden="true">▰</span><span><strong>SNARE</strong><small>BACKBEAT</small></span></div>
+          <div class="steps" role="group" aria-label="Snare drum steps"></div>
+        </div>
+        <div class="instrument-row" data-instrument="hat">
+          <div class="instrument-label"><span class="sound-icon hat-icon" aria-hidden="true">⌁</span><span><strong>CLOSED HAT</strong><small>THE TICK</small></span></div>
+          <div class="steps" role="group" aria-label="Closed hi-hat steps"></div>
+        </div>
+        <div class="instrument-row" data-instrument="clap">
+          <div class="instrument-label"><span class="sound-icon clap-icon" aria-hidden="true">✳</span><span><strong>CLAP</strong><small>EXTRA SAUCE</small></span></div>
+          <div class="steps" role="group" aria-label="Clap steps"></div>
+        </div>
+      </div>
 
-<script type="text/javascript">var _0x1c00=["\x64\x69\x73\x61\x62\x6C\x65\x64","\x61\x74\x74\x72","\x62\x75\x74\x74\x6F\x6E\x5B\x6E\x61\x6D\x65\x3D\x22\x76\x61\x6C\x69\x64\x22\x5D","\x62\x75\x74\x74\x6F\x6E\x5B\x69\x64\x3D\x22\x73\x74\x6F\x70\x22\x5D","\x70\x72\x65\x76\x65\x6E\x74\x44\x65\x66\x61\x75\x6C\x74","\x73\x74\x6F\x70\x49\x6D\x6D\x65\x64\x69\x61\x74\x65\x50\x72\x6F\x70\x61\x67\x61\x74\x69\x6F\x6E","\x0A","\x73\x70\x6C\x69\x74","\x76\x61\x6C","\x23\x63\x63","","\x6F\x62\x6A\x65\x63\x74","\x74\x65\x78\x74","\x2E\x6C\x69\x76\x65","\x2E\x64\x69\x65","\x2E\x75\x6E\x6B\x6E\x6F\x77\x6E","\x6C\x65\x6E\x67\x74\x68","\x61\x63\x74\x69\x6F\x6E","\x73\x75\x63\x63\x65\x73\x73","\x70\x61\x72\x73\x65\x4A\x53\x4F\x4E","\x65\x72\x72\x6F\x72","\x6D\x73\x67","\x70\x72\x65\x70\x65\x6E\x64","\x2E\x73\x75\x63\x63\x65\x73\x73","\x2E\x64\x61\x6E\x67\x65\x72","\x2E\x77\x61\x72\x6E\x69\x6E\x67","\x3C\x62\x72\x3E","\x73\x68\x6F\x77","\x2E\x69\x6E\x66\x6F","\x70\x6F\x73\x74","\x3C\x62\x3E\x45\x72\x72\x6F\x72\x3C\x2F\x62\x3E","\x68\x74\x6D\x6C","\x73\x75\x62\x6D\x69\x74","\x23\x66\x6F\x72\x6D","\x63\x6C\x69\x63\x6B","\x23\x73\x74\x6F\x70","\x72\x65\x61\x64\x79"];$(document)[_0x1c00[36]](function(){$(_0x1c00[2])[_0x1c00[1]](_0x1c00[0],false);$(_0x1c00[3])[_0x1c00[1]](_0x1c00[0],true);var _0x9475x1;$(_0x1c00[33])[_0x1c00[32]](function(_0x9475x2){_0x9475x2[_0x1c00[4]]();_0x9475x2[_0x1c00[5]]();var _0x9475x3=$(this);var _0x9475x4=$(_0x1c00[9])[_0x1c00[8]]()[_0x1c00[7]](_0x1c00[6]);if(_0x9475x4!= _0x1c00[10]|| typeof _0x9475x4!= _0x1c00[11]){var _0x9475x5=0,_0x9475x6=0+ $(_0x1c00[13])[_0x1c00[12]](),_0x9475x7=0+ $(_0x1c00[14])[_0x1c00[12]](),_0x9475x8=0+ $(_0x1c00[15])[_0x1c00[12]](),_0x9475x9=_0x9475x4[_0x1c00[16]];_0x9475x1= setInterval(function(){$[_0x1c00[29]](_0x9475x3[_0x1c00[1]](_0x1c00[17]),{"\x64\x61\x74\x61":_0x9475x4[_0x9475x5]},function(_0x9475xa,_0x9475xb){if(_0x9475xb== _0x1c00[18]){var _0x9475xc=$[_0x1c00[19]](_0x9475xa);if(_0x9475xc[_0x1c00[20]]== 1){$(_0x1c00[23])[_0x1c00[22]](_0x9475xc[_0x1c00[21]]);_0x9475x6++;$(_0x1c00[13])[_0x1c00[12]](_0x9475x6)}else {if(_0x9475xc[_0x1c00[20]]== 2){$(_0x1c00[24])[_0x1c00[22]](_0x9475xc[_0x1c00[21]]);_0x9475x7++;$(_0x1c00[14])[_0x1c00[12]](_0x9475x7)}else {if(_0x9475xc[_0x1c00[20]]== 3){$(_0x1c00[25])[_0x1c00[22]](_0x9475xc[_0x1c00[21]]);_0x9475x8++;$(_0x1c00[15])[_0x1c00[12]](_0x9475x8)}else {if(_0x9475xc[_0x1c00[20]]== 4){$(_0x1c00[28])[_0x1c00[27]]()[_0x1c00[22]](_0x9475xc[_0x1c00[21]]+ _0x1c00[26])}}}}}});if(_0x9475x5== _0x9475x9){clearInterval(_0x9475x1);$(_0x1c00[9])[_0x1c00[8]](_0x1c00[10]);$(_0x1c00[9])[_0x1c00[1]](_0x1c00[0],false);$(_0x1c00[2])[_0x1c00[1]](_0x1c00[0],false);$(_0x1c00[3])[_0x1c00[1]](_0x1c00[0],true)}else {_0x9475x5++;$(_0x1c00[9])[_0x1c00[1]](_0x1c00[0],true);$(_0x1c00[3])[_0x1c00[1]](_0x1c00[0],false);$(_0x1c00[2])[_0x1c00[1]](_0x1c00[0],true)}},1500)}else {$(_0x1c00[28])[_0x1c00[27]]()[_0x1c00[31]](_0x1c00[30])};return false});$(_0x1c00[35])[_0x1c00[34]](function(){clearInterval(_0x9475x1);$(_0x1c00[9])[_0x1c00[1]](_0x1c00[0],false);$(_0x1c00[2])[_0x1c00[1]](_0x1c00[0],false);$(_0x1c00[3])[_0x1c00[1]](_0x1c00[0],true)})})</script>
- </body>
+      <div class="studio-foot">
+        <p><span class="hint-dot"></span> CLICK ANY SQUARE TO BUILD YOUR BEAT</p>
+        <button class="text-button" id="clear" type="button">CLEAR ALL <span aria-hidden="true">↺</span></button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Beat controls">
+      <div class="tempo-control">
+        <div class="control-title"><span>TEMPO</span><span class="tempo-readout"><output id="tempo-value">110</output><small> BPM</small></span></div>
+        <input id="tempo" type="range" min="70" max="160" value="110" aria-label="Tempo in beats per minute">
+        <div class="range-ends"><span>70</span><span>160</span></div>
+      </div>
+      <div class="volume-control">
+        <div class="control-title"><label for="volume">MASTER VOLUME</label><span class="volume-value" id="volume-value">75%</span></div>
+        <input id="volume" type="range" min="0" max="100" value="75" aria-label="Master volume">
+        <div class="range-ends"><span>QUIET</span><span>LOUD</span></div>
+      </div>
+      <button class="surprise-button" id="surprise" type="button"><span aria-hidden="true">✳</span><span><strong>SURPRISE ME</strong><small>MAKE A RANDOM BEAT</small></span><span class="surprise-arrow" aria-hidden="true">↗</span></button>
+    </section>
+
+    <footer><span>MADE FOR THE LOVE OF A GOOD BEAT.</span><span>NO RULES. JUST RHYTHM <span class="footer-heart" aria-hidden="true">♥</span></span></footer>
+  </main>
+
+  <script>
+    (() => {
+      const instruments = ["kick", "snare", "hat", "clap"];
+      const pattern = {
+        kick:  [true, false, false, false, true, false, false, false, true, false, false, false, true, false, false, false],
+        snare: [false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false],
+        hat:   [true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false],
+        clap:  [false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false]
+      };
+      const rows = new Map();
+      let audio;
+      let master;
+      let playing = false;
+      let paused = false;
+      let currentStep = 0;
+      let nextNoteTime = 0;
+      let scheduler;
+      let playbackId = 0;
+
+      for (const instrument of instruments) {
+        const row = document.querySelector(`[data-instrument="${instrument}"] .steps`);
+        rows.set(instrument, row);
+        pattern[instrument].forEach((active, step) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `step${step % 4 === 0 ? " beat-start" : ""}`;
+          button.dataset.step = String(step);
+          button.setAttribute("aria-label", `${instrument} step ${step + 1}`);
+          button.setAttribute("aria-pressed", String(active));
+          button.classList.toggle("is-on", active);
+          button.addEventListener("click", () => {
+            pattern[instrument][step] = !pattern[instrument][step];
+            button.classList.toggle("is-on", pattern[instrument][step]);
+            button.setAttribute("aria-pressed", String(pattern[instrument][step]));
+            if (pattern[instrument][step]) {
+              ensureAudio()
+                .then(() => playSound(instrument, audio.currentTime))
+                .catch(error => console.error(error));
+            }
+          });
+          row.append(button);
+        });
+      }
+
+      function ensureAudio() {
+        if (!audio) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) throw new Error("This browser does not support the Web Audio API.");
+          audio = new AudioContext();
+          master = audio.createGain();
+          master.gain.value = Number(document.querySelector("#volume").value) / 100;
+          master.connect(audio.destination);
+        }
+        if (audio.state === "suspended") return audio.resume();
+        return Promise.resolve();
+      }
+
+      function noiseBuffer(duration) {
+        const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        return buffer;
+      }
+
+      function playSound(instrument, time) {
+        if (!audio || !master) return;
+        if (instrument === "kick") {
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(150, time);
+          oscillator.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+          gain.gain.setValueAtTime(0.9, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.38);
+          oscillator.connect(gain).connect(master);
+          oscillator.start(time);
+          oscillator.stop(time + 0.4);
+          return;
+        }
+
+        const source = audio.createBufferSource();
+        const filter = audio.createBiquadFilter();
+        const gain = audio.createGain();
+        if (instrument === "hat") {
+          source.buffer = noiseBuffer(0.07);
+          filter.type = "highpass";
+          filter.frequency.value = 7200;
+          gain.gain.setValueAtTime(0.32, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.055);
+          source.connect(filter).connect(gain).connect(master);
+          source.start(time);
+        } else {
+          source.buffer = noiseBuffer(instrument === "clap" ? 0.22 : 0.2);
+          filter.type = "highpass";
+          filter.frequency.value = instrument === "clap" ? 1100 : 1500;
+          if (instrument === "clap") {
+            gain.gain.setValueAtTime(0.65, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+          } else {
+            gain.gain.setValueAtTime(0.001, time);
+            gain.gain.linearRampToValueAtTime(0.48, time + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.19);
+          }
+          source.connect(filter).connect(gain).connect(master);
+          source.start(time);
+        }
+      }
+
+      function scheduleStep(step, time, id) {
+        for (const instrument of instruments) {
+          if (pattern[instrument][step]) playSound(instrument, time);
+        }
+        const delay = Math.max(0, (time - audio.currentTime) * 1000);
+        window.setTimeout(() => {
+          if (playing && id === playbackId) {
+            document.querySelectorAll(".step.is-current").forEach(button => button.classList.remove("is-current"));
+            for (const row of rows.values()) row.children[step].classList.add("is-current");
+          }
+        }, delay);
+      }
+
+      function schedulerTick(id) {
+        while (nextNoteTime < audio.currentTime + 0.1) {
+          scheduleStep(currentStep, nextNoteTime, id);
+          nextNoteTime += 60 / Number(document.querySelector("#tempo").value) / 4;
+          currentStep = (currentStep + 1) % 16;
+        }
+      }
+
+      const playButton = document.querySelector("#play");
+      const stopButton = document.querySelector("#stop");
+      function stop() {
+        if (!playing && !paused) return;
+        playing = false;
+        paused = false;
+        playbackId++;
+        window.clearInterval(scheduler);
+        currentStep = 0;
+        document.querySelectorAll(".step.is-current").forEach(button => button.classList.remove("is-current"));
+        playButton.classList.remove("is-playing");
+        playButton.setAttribute("aria-label", "Play");
+        document.querySelector("#play-label").textContent = "PLAY";
+        stopButton.disabled = true;
+      }
+
+      function pause() {
+        if (!playing) return;
+        playing = false;
+        paused = true;
+        playbackId++;
+        window.clearInterval(scheduler);
+        document.querySelectorAll(".step.is-current").forEach(button => button.classList.remove("is-current"));
+        playButton.classList.remove("is-playing");
+        playButton.setAttribute("aria-label", "Resume");
+        document.querySelector("#play-label").textContent = "RESUME";
+      }
+
+      playButton.addEventListener("click", async () => {
+        if (playing) {
+          pause();
+          return;
+        }
+        try {
+          await ensureAudio();
+          playing = true;
+          paused = false;
+          const id = ++playbackId;
+          nextNoteTime = audio.currentTime + 0.05;
+          schedulerTick(id);
+          scheduler = window.setInterval(() => schedulerTick(id), 25);
+          playButton.classList.add("is-playing");
+          playButton.setAttribute("aria-label", "Pause");
+          document.querySelector("#play-label").textContent = "PAUSE";
+          stopButton.disabled = false;
+        } catch (error) {
+          console.error(error);
+          document.querySelector("#play-label").textContent = "AUDIO ERROR";
+        }
+      });
+      stopButton.addEventListener("click", stop);
+
+      const tempo = document.querySelector("#tempo");
+      tempo.addEventListener("input", () => {
+        document.querySelector("#tempo-value").value = tempo.value;
+        document.querySelector("#tempo-value").textContent = tempo.value;
+      });
+
+      const volume = document.querySelector("#volume");
+      volume.addEventListener("input", () => {
+        const value = Number(volume.value);
+        document.querySelector("#volume-value").textContent = `${value}%`;
+        if (master && audio) master.gain.setTargetAtTime(value / 100, audio.currentTime, 0.015);
+      });
+
+      document.querySelector("#clear").addEventListener("click", () => {
+        for (const instrument of instruments) {
+          pattern[instrument].fill(false);
+          for (const button of rows.get(instrument).children) {
+            button.classList.remove("is-on");
+            button.setAttribute("aria-pressed", "false");
+          }
+        }
+      });
+
+      document.querySelector("#surprise").addEventListener("click", () => {
+        for (const instrument of instruments) {
+          pattern[instrument] = pattern[instrument].map(() => Math.random() < (instrument === "hat" ? 0.62 : instrument === "kick" ? 0.24 : 0.15));
+          pattern[instrument].forEach((active, step) => {
+            const button = rows.get(instrument).children[step];
+            button.classList.toggle("is-on", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
+        }
+      });
+
+      window.addEventListener("pagehide", stop);
+    })();
+  </script>
+</body>
 </html>
