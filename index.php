@@ -24,6 +24,22 @@
       <div class="step-count" aria-label="16 step sequencer"><span>16</span><small>STEP<br>SEQUENCER</small></div>
     </section>
 
+    <section class="test-card-validator" aria-labelledby="validator-title">
+      <div>
+        <p class="eyebrow">SAFE TESTING TOOL</p>
+        <h2 id="validator-title">Synthetic card Luhn validator</h2>
+        <p>Checks public test numbers only. It never performs a payment or verifies real cards.</p>
+      </div>
+      <form id="card-validator" class="validator-form" novalidate>
+        <label for="card-number">Test number</label>
+        <div class="validator-row">
+          <input id="card-number" name="number" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="23">
+          <button type="submit">VALIDATE</button>
+        </div>
+        <p id="validator-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
     <section class="studio" aria-label="Drum machine">
       <div class="studio-head">
         <div class="kit-name"><span class="kit-icon" aria-hidden="true">◉</span><div><span class="micro-label">NOW PLAYING</span><strong>THE BEDROOM KIT</strong></div></div>
@@ -300,6 +316,44 @@
       });
 
       window.addEventListener("pagehide", stop);
+
+      const validatorForm = document.querySelector("#card-validator");
+      validatorForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const input = document.querySelector("#card-number");
+        const result = document.querySelector("#validator-result");
+        const body = new URLSearchParams({ number: input.value });
+
+        result.className = "";
+        result.textContent = "Checking...";
+
+        try {
+          const response = await fetch("api.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            result.className = "is-error";
+            result.textContent = data.error || "Invalid test number.";
+            return;
+          }
+          if (data.syntheticTestNumber) {
+            result.className = "is-valid";
+            result.textContent = "Valid synthetic test number: passes Luhn.";
+          } else if (data.luhnValid) {
+            result.className = "is-error";
+            result.textContent = "Passes Luhn, but this is not an approved synthetic test number.";
+          } else {
+            result.className = "is-error";
+            result.textContent = "Invalid: does not pass Luhn.";
+          }
+        } catch (error) {
+          result.className = "is-error";
+          result.textContent = "Could not run the validator.";
+        }
+      });
     })();
   </script>
 </body>
