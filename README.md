@@ -1,22 +1,8 @@
-# CC Checker
+# Little Rhythm
 
-A modern, minimalist web-based tool for validating credit card numbers. Built with a focus on user experience, responsiveness, and robust bank-algorithm validation. Engineered with high-performance PHP backend logic and an optimized Luhn implementation.
+A small, browser-based drum machine. Build a loop on the 16-step grid and play it with synthesized drum sounds.
 
-### 🎨 Design Features :
-
-• **Minimalist & Intuitive Interface** - Clean, modern dark theme with smooth animations
-
-• **Fully Responsive** - Works seamlessly on desktop, tablet, and mobile devices
-
-• **Smooth Animations** - CSS transitions and keyframe animations for enhanced UX
-
-• **Progress Tracking** - Real-time progress bar and statistics during validation
-
-### 🍥 Similar :
-
-[KE1-CC-CHECKER](https://github.com/OshekharO/KE1-CC-CHECKER)
-
-### ✨ Features :
+## Features
 
 • **Optimized Luhn Algorithm** - ISO/IEC 7812-1 compliant, branch-free checksum verification for maximum performance
 
