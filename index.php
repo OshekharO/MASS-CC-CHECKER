@@ -1,8 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="A tiny browser-based drum machine. Make a beat, press play, and make it yours.">
+  <title>Little Rhythm — Drum Machine</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <main class="machine">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Little Rhythm home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>little rhythm<span class="wordmark-period">.</span></a>
+      <span class="top-note"><span class="live-dot"></span> YOUR PERSONAL BEAT LAB</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A POCKET-SIZED GROOVEBOX</p>
+        <h1 id="page-title">Make a little <span>noise.</span></h1>
+        <p class="intro-copy">Tap the grid. Find your rhythm. It’s all yours.</p>
+      </div>
+      <div class="step-count" aria-label="16 step sequencer"><span>16</span><small>STEP<br>SEQUENCER</small></div>
+    </section>
+
+    <section class="test-card-validator" aria-labelledby="validator-title">
+      <div>
+        <p class="eyebrow">SAFE TESTING TOOL</p>
+        <h2 id="validator-title">Synthetic card Luhn validator</h2>
+        <p>Checks public test numbers only. It never performs a payment or verifies real cards.</p>
+      </div>
+      <form id="card-validator" class="validator-form" novalidate>
+        <label for="card-number">Test number</label>
+        <div class="validator-row">
+          <input id="card-number" name="number" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="23">
+          <button type="submit">VALIDATE</button>
+        </div>
+        <p id="validator-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="studio" aria-label="Drum machine">
+      <div class="studio-head">
+        <div class="kit-name"><span class="kit-icon" aria-hidden="true">◉</span><div><span class="micro-label">NOW PLAYING</span><strong>THE BEDROOM KIT</strong></div></div>
+        <div class="transport">
+          <button class="transport-button play-button" id="play" type="button" aria-label="Play"><span class="play-icon" aria-hidden="true"></span><span id="play-label">PLAY</span></button>
+          <button class="transport-button stop-button" id="stop" type="button" aria-label="Stop" disabled><span class="stop-icon" aria-hidden="true"></span>STOP</button>
+        </div>
+      </div>
+
+      <div class="sequencer">
+        <div class="grid-header">
+          <span class="instrument-heading">INSTRUMENT</span>
+          <div class="step-numbers" aria-hidden="true">
+            <span>1</span><span></span><span></span><span></span>
+            <span>5</span><span></span><span></span><span></span>
+            <span>9</span><span></span><span></span><span></span>
+            <span>13</span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="instrument-row" data-instrument="kick">
+          <div class="instrument-label"><span class="sound-icon kick-icon" aria-hidden="true">●</span><span><strong>KICK</strong><small>LOW END</small></span></div>
+          <div class="steps" role="group" aria-label="Kick drum steps"></div>
   <title>Free Credit Card Checker - Validate & Verify Card Numbers Instantly</title>
   <meta name="description" content="Our free credit card checker instantly validates card numbers using the Luhn algorithm. Check Visa, Mastercard, Amex & more. No registration required.">
   <meta name="keywords" content="credit card validator, CC number checker, Luhn algorithm checker, payment card verification, free card checker, test credit cards, card number validator, BIN checker, card security check, bulk checker, mrchecker, namso, cc checker live">
@@ -141,7 +200,24 @@
         <div class="box-content alert alert-warning">
           <div class="panel-body warning" id="warning-panel"></div>
         </div>
+        <div class="instrument-row" data-instrument="snare">
+          <div class="instrument-label"><span class="sound-icon snare-icon" aria-hidden="true">▰</span><span><strong>SNARE</strong><small>BACKBEAT</small></span></div>
+          <div class="steps" role="group" aria-label="Snare drum steps"></div>
+        </div>
+        <div class="instrument-row" data-instrument="hat">
+          <div class="instrument-label"><span class="sound-icon hat-icon" aria-hidden="true">⌁</span><span><strong>CLOSED HAT</strong><small>THE TICK</small></span></div>
+          <div class="steps" role="group" aria-label="Closed hi-hat steps"></div>
+        </div>
+        <div class="instrument-row" data-instrument="clap">
+          <div class="instrument-label"><span class="sound-icon clap-icon" aria-hidden="true">✳</span><span><strong>CLAP</strong><small>EXTRA SAUCE</small></span></div>
+          <div class="steps" role="group" aria-label="Clap steps"></div>
+        </div>
       </div>
+
+      <div class="studio-foot">
+        <p><span class="hint-dot"></span> CLICK ANY SQUARE TO BUILD YOUR BEAT</p>
+        <button class="text-button" id="clear" type="button">CLEAR ALL <span aria-hidden="true">↺</span></button>
+      </div><
     </form>
   </div>
 
